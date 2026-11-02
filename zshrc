@@ -35,8 +35,13 @@ path=(
 
 # ─── Bootstrap (first-run only) ──────────────────────────────────
 if ! (( $+commands[sheldon] )); then
-  curl --proto '=https' -fLsS https://rossmacarthur.github.io/install/crate.sh \
-    | bash -s -- --repo rossmacarthur/sheldon --to ~/.local/bin
+  # Keep Sheldon and its shared-library dependencies managed together.
+  if (( $+commands[brew] )); then
+    brew install sheldon
+  else
+    curl --proto '=https' -fLsS https://rossmacarthur.github.io/install/crate.sh \
+      | bash -s -- --repo rossmacarthur/sheldon --to ~/.local/bin
+  fi
 fi
 
 if [[ ! -e ~/.config/sheldon/plugins.toml ]]; then
