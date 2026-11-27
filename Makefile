@@ -38,6 +38,7 @@ link:
 	$(call link_dotfile,$(DOTFILES_DIR)/sheldon/plugins.toml,$(HOME)/.config/sheldon/plugins.toml)
 	mkdir -p "$(HOME)/.config/mise"
 	$(call link_dotfile,$(DOTFILES_DIR)/mise/config.toml,$(HOME)/.config/mise/config.toml)
+	$(call link_dotfile,$(DOTFILES_DIR)/mise/default-npm-packages,$(HOME)/.default-npm-packages)
 
 clean:
 	$(call clean_dotfile,$(HOME)/.vimrc)
@@ -51,5 +52,6 @@ clean:
 	$(call clean_dotfile,$(HOME)/.Brewfile)
 	$(call clean_dotfile,$(HOME)/.config/sheldon/plugins.toml)
 	$(call clean_dotfile,$(HOME)/.config/mise/config.toml)
+	$(call clean_dotfile,$(HOME)/.default-npm-packages)
 	@rmdir "$(HOME)/.config/sheldon" 2>/dev/null || true
 	@rmdir "$(HOME)/.config/mise" 2>/dev/null || true
