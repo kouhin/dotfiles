@@ -21,6 +21,7 @@ cask "hammerspoon"
 cask "deskpad"
 cask "codex"
 cask "antigravity-cli"
+cask "paseo"
 
 tap "kouhin/dotfiles", "https://github.com/kouhin/dotfiles.git", trusted: true
 brew "kouhin/dotfiles/macism", trusted: true
